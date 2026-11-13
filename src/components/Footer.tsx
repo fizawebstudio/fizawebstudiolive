@@ -1,4 +1,4 @@
-import { ArrowUp, Linkedin } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CalendarDays, Linkedin } from 'lucide-react';
 import { siInstagram, siPinterest, siTiktok, siX, siYoutube } from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
 import { navLinks } from '@/data';
@@ -31,18 +31,30 @@ export default function Footer() {
               Ready to start your <span className="text-accent-500">next web project?</span>
             </h3>
             <p className="text-ink-300 max-w-2xl mx-auto mb-6 text-sm">
-              Whether you need a business website, eCommerce store, landing page or website redesign, let’s discuss your goals and find the right solution for your project.
+              Book a 15-minute call to talk through your goals, or get in touch to start your next web project.
             </p>
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-colors duration-300"
-            >
-              Start a Project
-            </a>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="https://cal.com/fiza-web-studio-ta8hts/15min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
+              >
+                <CalendarDays size={17} aria-hidden="true" />
+                Book a 15-Minute Call
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
+              >
+                Start a Project
+              </a>
+            </div>
           </div>
         </div>
 
@@ -105,9 +117,27 @@ export default function Footer() {
               Get in Touch
             </h4>
             <ul className="space-y-2 text-sm text-ink-500">
-              <li>fizawebstudio@gmail.com</li>
-              <li>+92 312 7195206</li>
+              <li>
+                <a href="mailto:fizawebstudio@gmail.com" className="transition-colors hover:text-accent-500">
+                  fizawebstudio@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+923127195206" className="transition-colors hover:text-accent-500">
+                  +92 312 7195206
+                </a>
+              </li>
               <li>Pakistan, Lahore - Remote</li>
+              <li>
+                <a
+                  href="https://cal.com/fiza-web-studio-ta8hts/15min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-accent-500"
+                >
+                  Book a 15-minute call <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
               <li className="pt-2">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 text-xs font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />

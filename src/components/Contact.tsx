@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, MapPin, Phone, Clock, Send, CheckCircle2, Loader2, AlertCircle, ChevronDown } from 'lucide-react';
+import { Mail, Phone, Clock, Send, CheckCircle2, Loader2, AlertCircle, ChevronDown, CalendarDays, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { services } from '@/data';
@@ -8,7 +8,6 @@ const contactInfo = [
   { icon: Mail, label: 'Email', value: 'fizawebstudio@gmail.com', href: 'mailto:fizawebstudio@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+92 312 7195206', href: 'tel:+923127195206' },
   { icon: Clock, label: 'Availability', value: 'Available anytime — replies within a few hours' },
-  { icon: MapPin, label: 'Location', value: 'Pakistan, Lahore - Remote' },
 ];
 
 export default function Contact() {
@@ -71,6 +70,26 @@ export default function Contact() {
 Whether you need a new WordPress website, Shopify store, landing page or improvements to an existing website, I can help you plan the right solution.
 
               </p>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-accent-500/20 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
+                  <CalendarDays size={20} aria-hidden="true" />
+                </div>
+                <div>
+                  <h4 className="font-display font-semibold text-sm text-ink-900">Prefer a quick conversation?</h4>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-500">Book a 15-minute call to discuss your project.</p>
+                </div>
+              </div>
+              <a
+                href="https://cal.com/fiza-web-studio-ta8hts/15min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent-500 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 sm:px-4"
+              >
+                Book a Call <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
 
             <div className="space-y-2.5">
