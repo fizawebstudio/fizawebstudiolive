@@ -3,9 +3,10 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Services, { Process } from '@/components/Services';
+import Pricing from '@/components/Pricing';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
-import Testimonials from '@/components/Testimonials';
+/* import Testimonials from '@/components/Testimonials'; */
 import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -56,10 +57,11 @@ export default function App() {
         <Hero />
         <Marquee />
         <Services />
+        <Pricing />
         <About />
         <Projects />
         <Process />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <FAQ />
         <Contact />
       </main>

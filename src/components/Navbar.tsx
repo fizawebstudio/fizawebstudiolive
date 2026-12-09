@@ -73,6 +73,8 @@ export default function Navbar() {
             src="/logo.png.webp"
             alt="Fiza Web Studio"
             className="w-36 h-auto object-contain transition-transform group-hover:scale-[1.02]"
+            width={700}
+            height={256}
           />
         </a>
 

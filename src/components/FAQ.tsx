@@ -32,9 +32,9 @@ export default function FAQ() {
         <div className="mt-10 relative rounded-2xl overflow-hidden bg-ink-900 p-8 lg:p-10 text-center">
           <div className="absolute inset-0 bg-gradient-to-br from-accent-500/10 to-transparent" />
           <div className="relative">
-            <h4 className="font-display font-bold text-xl lg:text-2xl text-white mb-2">
+            <h3 className="font-display font-bold text-xl lg:text-2xl text-white mb-2">
               Still Have a Question?
-            </h4>
+            </h3>
             <p className="text-sm text-ink-300 mb-5 max-w-xl mx-auto">
               Have a project in mind or need help choosing the right website solution? Send me the details and I’ll help you figure out the next step.
             </p>

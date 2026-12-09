@@ -45,7 +45,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left content */}
           <div className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 text-xs font-medium"><span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>Available for projects</span>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 text-xs font-medium"><span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>Available for projects</span>
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-500 animate-fade-up animation-delay-100">
               Freelance Web Developer
             </p>
@@ -123,7 +123,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
 
               {/* WordPress – top left */}
               <div className={`${chipBase} top-[4%] left-0 lg:-left-[10%]`}>
-                <img src="/logos/wordpress.svg" alt="WordPress logo" className="w-[30px] shrink-0" />
+                <img src="/logos/wordpress.svg" alt="WordPress logo" className="w-[30px] shrink-0" width={30} height={30} />
                 <div className="text-[11px] sm:text-sm leading-snug">
                   <div className={boxTitle}>WordPress</div>
                   <div className={subText}>Websites &amp; Blogs</div>
@@ -132,7 +132,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
 
               {/* Shopify – top right */}
               <div className={`${chipBase} top-[12%] right-[-21px] min-[1023px]:right-[-12%]`} style={{ animationDelay: '1s' }}>
-                <img src="/logos/shopify.svg" alt="Shopify logo" className="w-[30px] shrink-0" />
+                <img src="/logos/shopify.svg" alt="Shopify logo" className="w-[30px] shrink-0" width={30} height={30} />
                 <div className="text-[11px] sm:text-sm leading-snug">
                   <div className={boxTitle}>Shopify</div>
                   <div className={subText}>Ecommerce Stores</div>
@@ -141,7 +141,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
 
               {/* Wix – middle right */}
               <div className={`${chipBase} top-[40%] right-[-21px] min-[1023px]:right-[-28%] min-[1023px]:max-[1300px]:right-[-20%]`} style={{ animationDelay: '1.5s' }}>
-                <img src="/logos/wix.svg" alt="Wix logo" className="w-[30px] shrink-0" />
+                <img src="/logos/wix.svg" alt="Wix logo" className="w-[30px] shrink-0" width={30} height={30} />
                 <div className="text-[11px] sm:text-sm leading-snug">
                   <div className={boxTitle}>Wix</div>
                   <div className={subText}>Custom Websites</div>

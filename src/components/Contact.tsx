@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Mail, Phone, Clock, Send, CheckCircle2, Loader2, AlertCircle, ChevronDown, CalendarDays, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -16,6 +16,17 @@ export default function Contact() {
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'saved' | 'error'>('idle');
   const { ref, visible } = useScrollReveal();
+
+  useEffect(() => {
+    const handlePackageSelection = (event: Event) => {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== 'string') return;
+      if (!services.some((service) => service.title === event.detail)) return;
+      setForm((current) => ({ ...current, services: event.detail }));
+    };
+
+    window.addEventListener('fiza:contact-service-selection', handlePackageSelection);
+    return () => window.removeEventListener('fiza:contact-service-selection', handlePackageSelection);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,7 +108,7 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
                 const card = (
                   <>
                     <div className="w-10 h-10 rounded-xl bg-accent-500/10 group-hover:bg-accent-500 flex items-center justify-center transition-colors">
-                      <info.icon size={18} className="text-accent-500 group-hover:text-white transition-colors" />
+                      <info.icon size={18} className="text-accent-500 group-hover:text-white transition-colors" aria-hidden="true" />
                     </div>
                     <div>
                       <div className="text-[10px] text-ink-500 font-medium uppercase tracking-wide">{info.label}</div>

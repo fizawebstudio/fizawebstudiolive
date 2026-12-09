@@ -51,9 +51,9 @@ export default function About() {
 
             {/* Skills */}
             <div className="pt-2 space-y-4">
-              <h4 className="font-display font-semibold text-sm text-ink-700 uppercase tracking-wide">
+              <h3 className="font-display font-semibold text-sm text-ink-700 uppercase tracking-wide">
                 Core Services
-              </h4>
+              </h3>
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
                 {skills.map((skill, i) => (
                   <SkillBar key={skill.name} skill={skill} index={i} visible={visible} />

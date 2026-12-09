@@ -83,7 +83,7 @@ function ServiceCard({
       <div className="relative h-40 overflow-hidden">
         <img
           src={service.image}
-          alt={service.title}
+          alt={`${service.title} website development service`}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
           decoding="async"
@@ -124,6 +124,7 @@ function ServiceCard({
               e.preventDefault();
               document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
             }}
+            aria-label={`Ask about ${service.title}`}
             className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-500 group-hover:bg-accent-500 group-hover:text-white transition-all duration-300"
           >
             <ArrowUpRight size={15} />
@@ -150,9 +151,9 @@ function ProcessCard({ step, index }: { step: typeof processSteps[0]; index: num
         </div>
       </div>
 
-      <h4 className="font-display font-semibold text-base text-ink-900 mb-1.5">
+      <h3 className="font-display font-semibold text-base text-ink-900 mb-1.5">
         {step.title}
-      </h4>
+      </h3>
       <p className="text-sm text-ink-500 leading-relaxed max-w-[200px] mx-auto">
         {step.description}
       </p>

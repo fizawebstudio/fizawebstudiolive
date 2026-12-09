@@ -67,6 +67,8 @@ export default function Footer() {
                 src="/logo.png.webp"
                 alt="Fiza Web Studio"
                 className="w-40 h-auto object-contain transition-transform group-hover:scale-[1.02]"
+                width={700}
+                height={256}
               />
             </a>
             <p className="text-sm text-ink-500 leading-relaxed max-w-sm">
