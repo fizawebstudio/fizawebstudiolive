@@ -45,21 +45,26 @@ export default function Projects() {
               </p>
 
               {/* Filter tabs */}
-              <div className="flex flex-wrap gap-2">
+              <div className="rounded-2xl border border-ink-100 bg-ink-50/70 p-3">
+                <p className="mb-2.5 px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-500">
+                  Browse by category
+                </p>
+                <div className="flex flex-wrap gap-2">
                 {categories.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setFilter(cat)}
                     aria-pressed={filter === cat}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                    className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 sm:text-sm ${
                       filter === cat
-                        ? 'bg-accent-500 text-white'
-                        : 'bg-white border border-ink-100 text-ink-600 hover:border-accent-500 hover:text-accent-500'
+                        ? 'border-ink-900 bg-ink-900 text-white shadow-sm'
+                        : 'border-white bg-white text-ink-600 hover:border-accent-500/40 hover:text-accent-500'
                     }`}
                   >
                     {cat}
                   </button>
                 ))}
+                </div>
               </div>
             </div>
           </div>

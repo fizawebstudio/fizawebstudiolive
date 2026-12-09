@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 
 const packages = [
@@ -97,7 +97,7 @@ export default function Pricing() {
                   {item.popular ? 'Most Popular' : 'Website Package'}
                 </span>
                 {item.popular && (
-                  <span className="rounded-full bg-accent-500/10 px-2.5 py-1 text-[10px] font-semibold text-accent-700">
+                  <span className="rounded-full bg-accent-500/10 px-2.5 py-1 text-[10px] font-semibold text-accent-500">
                     Best fit for growing teams
                   </span>
                 )}
@@ -148,14 +148,20 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className="mt-7 flex flex-col items-center justify-between gap-4 rounded-2xl border border-ink-100 bg-white/80 p-5 sm:flex-row sm:px-7">
-          <div className="text-center sm:text-left">
+        <div className="group relative mt-7 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl border border-accent-500/15 bg-gradient-to-br from-white via-white to-accent-500/[0.07] p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:px-7">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-36 w-36 rounded-full bg-accent-500/[0.07] blur-2xl" />
+          <div className="relative flex items-start gap-4 text-center sm:text-left">
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
+              <Sparkles size={19} aria-hidden="true" />
+            </span>
+            <div>
             <h3 className="font-display text-base font-semibold text-ink-900">
-              Have a custom project in mind?
+              Questions or a custom project?
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-ink-500">
-              Let’s discuss advanced features, integrations or a tailored scope.
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-500">
+              Have a project in mind or need help choosing the right website solution? Send me the details and I’ll help you figure out the next step.
             </p>
+            </div>
           </div>
           <a
             href="#contact"
@@ -163,16 +169,12 @@ export default function Pricing() {
               event.preventDefault();
               scrollToContact();
             }}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-ink-200 px-5 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:border-accent-500 hover:text-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           >
-            Custom Project
+            Start a Project
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-
-        <p className="mt-5 text-center text-xs leading-relaxed text-ink-500">
-          Prices are starting points. Final quotes depend on project scope, content, features and requirements.
-        </p>
 
         <div className="mt-10 border-t border-ink-200/70 pt-8">
           <h3 className="text-center font-display text-sm font-semibold text-ink-800">

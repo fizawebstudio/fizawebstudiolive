@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
+import TechMarquee from '@/components/TechMarquee';
 import Services, { Process } from '@/components/Services';
 import Pricing from '@/components/Pricing';
 import Projects from '@/components/Projects';
@@ -58,9 +59,10 @@ export default function App() {
         <Marquee />
         <Services />
         <Pricing />
-        <About />
         <Projects />
+        <TechMarquee />
         <Process />
+        <About />
         {/* <Testimonials /> */}
         <FAQ />
         <Contact />

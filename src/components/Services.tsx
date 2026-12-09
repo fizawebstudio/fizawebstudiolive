@@ -39,7 +39,7 @@ export default function Services() {
 
 export function Process() {
   return (
-    <section id="process" className="relative pb-20 pt-10 lg:pb-28">
+    <section id="process" className="relative pt-20 pb-20 lg:pt-28 lg:pb-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <SectionHeading
           eyebrow="Process"
