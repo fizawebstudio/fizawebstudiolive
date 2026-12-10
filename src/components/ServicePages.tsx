@@ -1,10 +1,18 @@
-import { ArrowRight, Check, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, LucideIcon } from 'lucide-react';
 import { getServiceSlug, services } from '@/data';
 import SectionHeading from './SectionHeading';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const whatsAppLink = 'https://wa.me/923127195206';
 
-export function ServicesPage() {
+export function ServicesPage({
+  // service,
+  index,
+}: {
+  // service: typeof services[0];
+  index: number;
+}) {
+  const { ref, visible } = useScrollReveal<HTMLAnchorElement>();
   return (
     <div>
       <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-0">
@@ -28,6 +36,12 @@ export function ServicesPage() {
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {services.map((service) => (
             <article key={service.id} className="group flex flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white transition-all hover:-translate-y-1 hover:border-accent-500/30 hover:shadow-xl">
+              <a
+                ref={ref}
+                href={`/services/${getServiceSlug(service.title)}/`}
+                data-service-card
+               
+              >
               <img
                 src={service.image}
                 alt={`${service.title} service`}
@@ -52,6 +66,7 @@ export function ServicesPage() {
                   View service details <ArrowRight size={15} aria-hidden="true" />
                 </a>
               </div>
+              </a>
             </article>
           ))}
         </div>

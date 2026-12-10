@@ -151,7 +151,7 @@ export default function Navbar() {
               id="services-mega-menu"
               className="absolute left-1/2 top-full z-50 w-[min(94vw,1180px)] -translate-x-1/2"
             >
-              <div className="grid min-h-[390px] grid-cols-[280px_1fr_270px] overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-2xl shadow-ink-900/15">
+              <div className="mt-1 grid min-h-[390px] grid-cols-[280px_1fr_270px] overflow-hidden rounded-2xl border-ink-100 bg-white shadow-2xl shadow-ink-900/15">
                 <div className="border-r border-ink-100 bg-ink-50/40 p-3">
                   {featuredServices.map((service, index) => {
                     const Icon = serviceIcons[index] ?? Store;
@@ -175,7 +175,7 @@ export default function Navbar() {
                           <Icon size={19} aria-hidden="true" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block font-display text-sm font-semibold text-ink-900">{service.title}</span>
+                          <span className="block font-display text-sm font-medium text-ink-700">{service.title}</span>
                         </span>
                         {active && <ArrowRight size={15} className="ml-auto shrink-0 text-accent-500" aria-hidden="true" />}
                       </button>
@@ -184,25 +184,26 @@ export default function Navbar() {
                   <a
                     href="/services/"
                     onClick={closeMenus}
-                    className="mt-2 flex items-center justify-between border-t border-ink-100 px-3 pt-4 text-xs font-bold uppercase tracking-[0.12em] text-accent-600"
+                    className="mt-2 mb-2 flex items-center justify-between border-t border-ink-100 px-3 pt-4 text-xs font-bold uppercase tracking-[0.12em] text-accent-600"
                   >
                     View all services <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
 
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#15151a] via-[#17171d] to-accent-950/90 p-8 text-white">
+                {/* <div className="relative overflow-hidden bg-gradient-to-br from-[#15151a] via-[#17171d] to-accent-950/90 p-8 text-white"> */}
+                <div className="relative overflow-hidden bg-gradient-to-br from-[#fff7ed] via-[#fff7ed] p-8 text-black">
                   <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
                   <div className="absolute bottom-0 left-0 h-32 w-full bg-gradient-to-t from-accent-500/10 to-transparent" aria-hidden="true" />
                   <p className="relative text-[11px] font-bold uppercase tracking-[0.18em] text-accent-500">Featured service</p>
                   <h3 className="relative mt-3 max-w-md font-display text-3xl font-bold leading-tight">
                     {activeMegaService.title}
                   </h3>
-                  <p className="relative mt-4 max-w-lg text-sm leading-7 text-ink-200">
+                  <p className="relative mt-4 max-w-lg text-sm leading-7 text-ink-800">
                     {activeMegaService.description}
                   </p>
                   <ul className="relative mt-5 space-y-2.5">
                     {activeMegaService.features.slice(0, 3).map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm font-medium text-white">
+                      <li key={feature} className="flex items-center gap-2 text-sm font-medium text-ink-800">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-500/20 text-accent-500">
                           <Sparkles size={11} aria-hidden="true" />
                         </span>
@@ -218,9 +219,10 @@ export default function Navbar() {
                     >
                       View service <ArrowRight size={15} aria-hidden="true" />
                     </a>
-                    <a href="/contact/" onClick={closeMenus} className="text-sm font-medium text-ink-200 hover:text-white">
+                    {/* <a href="/contact/" onClick={closeMenus} className="text-sm font-medium text-ink-200 hover:text-white">
                       Talk to me
-                    </a>
+                    </a> */}
+                    <a href="/contact/" onClick={closeMenus}  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-ink-200 text-ink-700 font-semibold text-sm hover:border-accent-500 hover:text-accent-500 hover:-translate-y-0.5 transition-all duration-300">Talk to me<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
                   </div>
                 </div>
 

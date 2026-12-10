@@ -2,6 +2,7 @@ import About from './About';
 import Contact from './Contact';
 import Pricing from './Pricing';
 import Projects from './Projects';
+import Services from './Services';
 import SectionHeading from './SectionHeading';
 import { Process, ServicesSlider } from './Services';
 import TechMarquee from './TechMarquee';
@@ -72,6 +73,7 @@ export function AboutPage() {
       </section>
       <Process />
       <TechMarquee />
+      <Services />
     </>
   );
 }

@@ -103,7 +103,7 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
                 {item.description}
               </p>
 
-              <div className="mt-6 min-h-[112px] border-b border-ink-100 pb-6">
+              <div className="mt-6 border-b border-ink-100 pb-6">
                 <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Starting from</p>
                 <p className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-accent-500">
                   Let’s Discuss Your Requirements
