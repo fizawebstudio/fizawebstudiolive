@@ -43,9 +43,9 @@ export default function Projects({ standalone = false }: { standalone?: boolean 
               </button>
             ))}
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-6">
             {filtered.map((project, i) => (
-              <ProjectCard key={`${filter}-${project.id}`} project={project} index={i} />
+              <ProjectCard key={`${filter}-${project.id}`} project={project} index={i} standalone />
             ))}
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function Projects({ standalone = false }: { standalone?: boolean 
   );
 }
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+function ProjectCard({ project, index, standalone = false }: { project: typeof projects[0]; index: number; standalone?: boolean }) {
   const { ref, visible } = useScrollReveal();
   const isEven = index % 2 === 0;
 
@@ -126,9 +126,9 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
       }`}
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <div className={`grid sm:grid-cols-5 gap-0 ${isEven ? '' : 'sm:[direction:rtl]'}`}>
+      <div className={`grid gap-0 ${standalone ? 'sm:grid-cols-[40%_60%]' : `sm:grid-cols-5 ${isEven ? '' : 'sm:[direction:rtl]'}`}`}>
         {/* Image */}
-        <div className="relative sm:col-span-3 aspect-[16/10] sm:aspect-auto overflow-hidden [direction:ltr]">
+        <div className={`relative aspect-[16/10] overflow-hidden [direction:ltr] ${standalone ? 'sm:aspect-auto sm:min-h-full' : 'sm:col-span-3 sm:aspect-auto'}`}>
           <img
             src={project.image}
             alt={`Screenshot of ${project.title} website`}
@@ -152,7 +152,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         </div>
 
         {/* Content */}
-        <div className="sm:col-span-2 p-5 lg:p-6 flex flex-col justify-center [direction:ltr]">
+        <div className={`p-5 lg:p-6 flex flex-col justify-center [direction:ltr] ${standalone ? '' : 'sm:col-span-2'}`}>
           <div className="flex items-center gap-2 mb-2">
             <Calendar size={12} className="text-ink-500" aria-hidden="true" />
             <span className="text-xs text-ink-500 font-medium">{project.year}</span>
@@ -172,7 +172,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             ))}
           </div>
           <a
-            href="#contact"
+            href={standalone ? '/contact/' : '#contact'}
             onClick={(e) => {
               e.preventDefault();
               document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });

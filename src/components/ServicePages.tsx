@@ -6,11 +6,14 @@ const whatsAppLink = 'https://wa.me/923127195206';
 
 export function ServicesPage() {
   return (
-    <div className="pt-20">
-      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white py-16 sm:py-20">
+    <div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-20 pb-16 sm:pt-20 sm:pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
-            <span className="inline-flex rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Services</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-accent-500">Services</span>
+            </div>
             <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
               Websites made for the way <span className="text-accent-500">you work</span>
             </h1>
@@ -78,7 +81,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-500">{service.description}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="/#contact" className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600">
+              <a href="/contact/" className="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600">
                 Discuss your project <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a href={whatsAppLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl border border-ink-200 bg-white px-5 py-3 text-sm font-semibold text-ink-700 hover:border-accent-500 hover:text-accent-500">
@@ -117,7 +120,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-500">Ready when you are</p>
             <h2 className="mt-3 font-display text-xl font-bold text-ink-900">Let’s discuss your requirements</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-500">Tell me what you need, and we can work out the right next step for your website.</p>
-            <a href="/#contact" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-500">
+            <a href="/contact/" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-500">
               Request a quote <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a href="tel:+923127195206" className="mt-3 block text-center text-sm font-medium text-ink-600 hover:text-accent-500">Or call +92 312 7195206</a>

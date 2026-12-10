@@ -191,19 +191,19 @@ export default function Navbar() {
                   </a>
                 </div>
 
-                <div className="relative overflow-hidden bg-ink-900 p-8 text-white">
-                  <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
-                  <p className="relative text-[11px] font-bold uppercase tracking-[0.18em] text-accent-300">Featured service</p>
+                <div className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-accent-100/70 p-8 text-ink-900">
+                  <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent-500/15 blur-3xl" aria-hidden="true" />
+                  <p className="relative text-[11px] font-bold uppercase tracking-[0.18em] text-accent-600">Featured service</p>
                   <h3 className="relative mt-3 max-w-md font-display text-3xl font-bold leading-tight">
                     {activeMegaService.title}
                   </h3>
-                  <p className="relative mt-4 max-w-lg text-sm leading-7 text-ink-200">
+                  <p className="relative mt-4 max-w-lg text-sm leading-7 text-ink-600">
                     {activeMegaService.description}
                   </p>
                   <ul className="relative mt-5 space-y-2.5">
                     {activeMegaService.features.slice(0, 3).map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm font-medium text-white">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-500/20 text-accent-300">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-500/15 text-accent-600">
                           <Sparkles size={11} aria-hidden="true" />
                         </span>
                         {feature}
@@ -214,11 +214,11 @@ export default function Navbar() {
                     <a
                       href={`/services/${getServiceSlug(activeMegaService.title)}/`}
                       onClick={closeMenus}
-                      className="inline-flex items-center gap-2 rounded-lg border border-accent-400/50 px-4 py-2.5 text-sm font-semibold text-accent-300 transition-colors hover:bg-accent-500 hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-lg border border-accent-500/30 px-4 py-2.5 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-500 hover:text-white"
                     >
                       View service <ArrowRight size={15} aria-hidden="true" />
                     </a>
-                    <a href="/#contact" onClick={closeMenus} className="text-sm font-medium text-ink-200 hover:text-white">
+                    <a href="/contact/" onClick={closeMenus} className="text-sm font-medium text-ink-600 hover:text-accent-600">
                       Talk to me
                     </a>
                   </div>
@@ -236,9 +236,9 @@ export default function Navbar() {
                       Tell me your goal and I’ll recommend the right website solution.
                     </p>
                     <a
-                      href="/#contact"
+                      href="/contact/"
                       onClick={closeMenus}
-                      className="mt-5 inline-flex w-full items-center justify-between rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-500"
+                      className="mt-5 inline-flex items-center justify-between gap-3 rounded-xl bg-accent-500 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-600"
                     >
                       Start a project <ArrowRight size={15} aria-hidden="true" />
                     </a>
@@ -259,8 +259,8 @@ export default function Navbar() {
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink-100 text-ink-600 transition-colors hover:border-green-500/30 hover:bg-green-50 hover:text-green-600">
             <MessageCircle size={18} aria-hidden="true" />
           </a>
-          <a href="/#contact" className="group hidden items-center gap-1.5 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 xl:inline-flex">
-            Start a Project <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <a href="/contact/" className="group hidden items-center gap-1.5 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 xl:inline-flex">
+            Let’s Talk <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </div>
 
@@ -311,8 +311,8 @@ export default function Navbar() {
               <MessageCircle size={16} aria-hidden="true" /> WhatsApp
             </a>
           </div>
-          <a href="/#contact" onClick={closeMenus} tabIndex={mobileOpen ? undefined : -1} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-600">
-            Start a Project <ArrowRight size={15} aria-hidden="true" />
+          <a href="/contact/" onClick={closeMenus} tabIndex={mobileOpen ? undefined : -1} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-4 py-3 text-sm font-semibold text-white hover:bg-accent-600">
+            Let’s Talk <ArrowRight size={15} aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import { getServiceSlug } from '@/data';
 
 const packages = [
   {
@@ -42,13 +43,13 @@ const packages = [
 ];
 
 const additionalServices = [
-  'Landing Page Development',
-  'Website Redesign',
-  'SEO',
-  'Website Maintenance',
-  'Speed Optimization',
-  'Bug Fixes',
-  'Website Migration',
+  { label: 'Landing Page Development', title: 'Landing Page Development' },
+  { label: 'Website Redesign', title: 'Website Redesign' },
+  { label: 'SEO', title: 'Website SEO & Speed Optimization' },
+  { label: 'Website Maintenance', title: 'Website Maintenance & Bug Fixes' },
+  { label: 'Speed Optimization', title: 'Website SEO & Speed Optimization' },
+  { label: 'Bug Fixes', title: 'Website Maintenance & Bug Fixes' },
+  { label: 'Website Migration', title: 'Website Migration' },
 ];
 
 const contactServiceEvent = 'fiza:contact-service-selection';
@@ -64,11 +65,7 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
   };
 
   return (
-    <section id="pricing" className={`relative overflow-hidden bg-[#fcf9f1] ${standalone ? 'py-12 lg:py-16' : 'py-20 lg:py-28'}`}>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accent-500/[0.04] via-transparent to-transparent"
-      />
+    <section id="pricing" className={`relative overflow-hidden ${standalone ? 'bg-white py-12 lg:py-16' : 'bg-[#fcf9f1] py-20 lg:py-28'}`}>
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         {!standalone && (
           <SectionHeading
@@ -123,8 +120,9 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
               </ul>
 
               <a
-                href="#contact"
+                href={standalone ? '/contact/' : '#contact'}
                 onClick={(event) => {
+                  if (standalone) return;
                   event.preventDefault();
                   startPackage(item.service);
                 }}
@@ -157,29 +155,39 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
           </p>
         </div>
 
-        <div className="group relative mt-10 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl border border-accent-500/15 bg-gradient-to-br from-white via-white to-accent-500/[0.07] p-7 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:px-8 sm:py-8">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-36 w-36 rounded-full bg-accent-500/[0.07] blur-2xl" />
+        <div className={`group relative mt-10 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl border p-7 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:px-8 sm:py-8 ${
+          standalone
+            ? 'border-accent-500 bg-accent-500 text-white'
+            : 'border-accent-500/15 bg-white text-ink-900'
+        }`}>
           <div className="relative flex items-start gap-4 text-center sm:text-left">
-            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
+            <span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              standalone ? 'bg-white/15 text-white' : 'bg-accent-500/10 text-accent-500'
+            }`}>
               <Sparkles size={19} aria-hidden="true" />
             </span>
             <div>
-            <h3 className="font-display text-base font-semibold text-ink-900">
-              Questions or a custom project?
+            <h3 className={`font-display font-bold ${standalone ? 'text-xl sm:text-2xl text-white' : 'text-base text-ink-900'}`}>
+              Custom Project
             </h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-500">
+            <p className={`mt-1 max-w-2xl text-sm leading-relaxed ${standalone ? 'text-white/85' : 'text-ink-500'}`}>
               Have a project in mind or need help choosing the right website solution? Send me the details and I’ll help you figure out the next step.
             </p>
             </div>
           </div>
           <div className="relative flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
             <a
-              href="#contact"
+              href={standalone ? '/contact/' : '#contact'}
               onClick={(event) => {
+                if (standalone) return;
                 event.preventDefault();
                 startPackage('Custom Website Development');
               }}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 ${
+                standalone
+                  ? 'bg-white text-accent-600 hover:bg-ink-900 hover:text-white'
+                  : 'bg-ink-900 text-white hover:bg-accent-500'
+              }`}
             >
               Start a Custom Project <ArrowRight size={16} aria-hidden="true" />
             </a>
@@ -187,24 +195,32 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
               href="https://wa.me/923127195206"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-accent-500/30 bg-white px-4 py-2.5 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-50 hover:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 ${
+                standalone
+                  ? 'border-white/30 bg-white/10 text-white hover:bg-white hover:text-accent-600'
+                  : 'border-accent-500/30 bg-white text-accent-600 hover:border-accent-500 hover:bg-accent-50'
+              }`}
             >
               <MessageCircle size={16} aria-hidden="true" /> WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-ink-200/70 pt-8">
+        <div className="mt-10 pt-2">
           <h3 className="text-center font-display text-sm font-semibold text-ink-800">
             Additional Services
           </h3>
           <ul className="mt-4 flex flex-wrap justify-center gap-2.5">
             {additionalServices.map((service) => (
               <li
-                key={service}
-                className="rounded-full border border-ink-200/80 bg-white/80 px-3.5 py-2 text-xs font-medium text-ink-700"
+                key={service.label}
               >
-                {service}
+                <a
+                  href={`/services/${getServiceSlug(service.title)}/`}
+                  className="inline-flex rounded-full border border-ink-200/80 bg-white px-3.5 py-2 text-xs font-medium text-ink-700 transition-colors hover:border-accent-500 hover:text-accent-500"
+                >
+                  {service.label}
+                </a>
               </li>
             ))}
           </ul>

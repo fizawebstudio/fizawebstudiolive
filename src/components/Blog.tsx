@@ -58,11 +58,14 @@ export function BlogSection() {
 
 export function BlogListingPage() {
   return (
-    <div className="pt-20">
-      <section className="bg-gradient-to-br from-accent-50 via-white to-white py-16 sm:py-20">
+    <div>
+      <section className="bg-gradient-to-br from-accent-50 via-white to-white pt-16 pb-16 sm:pt-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
-            <span className="inline-flex rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-600">The blog</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-accent-500">The blog</span>
+            </div>
             <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
               Ideas for a better <span className="text-accent-500">website</span>
             </h1>
@@ -72,7 +75,7 @@ export function BlogListingPage() {
           </div>
         </div>
       </section>
-      <section className="py-16 lg:py-20">
+      <section className="pt-16 pb-16 lg:pt-16 lg:pb-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {blogPosts.map((post) => <BlogCard key={post.slug} post={post} />)}
         </div>
@@ -131,7 +134,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
             <div className="mt-10 rounded-2xl border border-accent-500/15 bg-accent-50/60 p-6">
               <h2 className="font-display text-lg font-bold text-ink-900">Need a hand with your website?</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">Tell me what you are planning, and we can talk through a practical way forward.</p>
-              <a href="/#contact" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">
+              <a href="/contact/" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">
                 Discuss your project <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>

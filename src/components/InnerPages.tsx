@@ -3,7 +3,7 @@ import Contact from './Contact';
 import Pricing from './Pricing';
 import Projects from './Projects';
 import SectionHeading from './SectionHeading';
-import { Process } from './Services';
+import { Process, ServicesSlider } from './Services';
 import TechMarquee from './TechMarquee';
 import { ArrowRight, Check } from 'lucide-react';
 
@@ -11,13 +11,15 @@ export function PageHero({
   eyebrow,
   title,
   description,
+  bottomClassName = 'pb-8',
 }: {
   eyebrow: string;
   title: React.ReactNode;
   description: string;
+  bottomClassName?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-32 pb-14 sm:pt-36 sm:pb-16">
+    <section className={`relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-32 ${bottomClassName} sm:pt-36`}>
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">
           <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
@@ -43,6 +45,7 @@ export function AboutPage() {
         eyebrow="About Fiza"
         title={<>Ideas, strategy and <span className="text-accent-500">digital craft.</span></>}
         description="A practical web development partner for businesses that want a clear, fast and professional online presence."
+        bottomClassName="pb-20"
       />
       <About />
       <section className="border-y border-ink-100 bg-ink-50/50 py-16 lg:py-20">
@@ -82,6 +85,12 @@ export function PricingPage() {
         description="Choose a starting point or tell us what you need for a tailored quote."
       />
       <Pricing standalone />
+      <SpeedCheckCTA compact />
+      <section className="bg-white pt-0 pb-10 lg:pb-14">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <ServicesSlider />
+        </div>
+      </section>
     </>
   );
 }
@@ -112,25 +121,25 @@ export function ContactPage() {
   );
 }
 
-export function SpeedCheckCTA() {
+export function SpeedCheckCTA({ compact = false }: { compact?: boolean }) {
   return (
-    <section className="py-10 lg:py-14">
+    <section className={compact ? 'pt-6 pb-10' : 'pt-[5.5rem] pb-[6.5rem]'}>
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="relative overflow-hidden rounded-3xl bg-[#333] px-6 py-9 text-white sm:px-10 lg:px-14 lg:py-12">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(249,115,22,0.12),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.02),transparent)]" />
+        <div className="relative overflow-hidden rounded-3xl bg-[#15151a] px-6 py-9 text-white sm:px-10 lg:px-14 lg:py-12">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgb(249_115_22/41%),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.02),transparent)]" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_360px]">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-accent-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-500" /> Let’s work together
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-500" /> SEO & Speed Optimization
               </span>
               <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
-                Is your site <span className="text-accent-500">fast enough?</span>
+                Make your website <span className="text-accent-500">faster and easier to find.</span>
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-ink-300 sm:text-base">
-                Run a free speed check on your site, or tell me what you need and get a practical quote within 24 hours.
+                Improve Core Web Vitals, mobile performance and on-page SEO with a practical website audit tailored to your goals.
               </p>
               <a href="/contact/" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600">
-                Check your site speed <ArrowRight size={16} aria-hidden="true" />
+                Improve my website <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
             <div className="relative mx-auto w-full max-w-sm rounded-2xl border border-white/10 bg-ink-900/80 p-5 shadow-2xl">

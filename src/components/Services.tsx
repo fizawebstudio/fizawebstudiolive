@@ -16,6 +16,21 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export default function Services() {
+  return (
+    <section id="services" className="relative pt-8 pb-0 lg:pt-8 lg:pb-0">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <SectionHeading
+          eyebrow="Services"
+          title={<>Web Solutions to Grow Your <span className="text-accent-500">Online Presence</span></>}
+          description="Modern, responsive and SEO-friendly websites for businesses, founders and online brands that need a clear digital presence."
+        />
+        <ServicesSlider />
+      </div>
+    </section>
+  );
+}
+
+export function ServicesSlider({ className = '' }: { className?: string }) {
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const scrollServices = (direction: 'left' | 'right') => {
@@ -30,14 +45,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="relative py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <SectionHeading
-          eyebrow="Services"
-          title={<>Web Solutions to Grow Your <span className="text-accent-500">Online Presence</span></>}
-          description="Modern, responsive and SEO-friendly websites for businesses, founders and online brands that need a clear digital presence."
-        />
-
+    <div className={className}>
         {/* Horizontal service slider */}
         <div
           ref={sliderRef}
@@ -74,7 +82,6 @@ export default function Services() {
           </a>
         </div>
       </div>
-    </section>
   );
 }
 
