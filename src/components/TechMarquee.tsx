@@ -1,22 +1,40 @@
 import {
   siBootstrap,
+  siElementor,
   siFigma,
+  siGithub,
+  siJavascript,
   siLaravel,
+  siMysql,
+  siPhp,
+  siReact,
   siShopify,
+  siSupabase,
   siTailwindcss,
+  siTypescript,
   siVuedotjs,
   siWoocommerce,
+  siWordpress,
 } from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
 
 const technologies: Array<{ name: string; icon: SimpleIcon }> = [
   { name: 'Shopify', icon: siShopify },
   { name: 'WooCommerce', icon: siWoocommerce },
+  { name: 'WordPress', icon: siWordpress },
+  { name: 'Elementor', icon: siElementor },
   { name: 'Vue.js', icon: siVuedotjs },
   { name: 'Laravel', icon: siLaravel },
+  { name: 'PHP', icon: siPhp },
+  { name: 'React', icon: siReact },
+  { name: 'JavaScript', icon: siJavascript },
+  { name: 'TypeScript', icon: siTypescript },
   { name: 'Tailwind CSS', icon: siTailwindcss },
   { name: 'Bootstrap', icon: siBootstrap },
   { name: 'Figma', icon: siFigma },
+  { name: 'Supabase', icon: siSupabase },
+  { name: 'MySQL', icon: siMysql },
+  { name: 'GitHub', icon: siGithub },
 ];
 
 function TechnologyList({ decorative = false }: { decorative?: boolean }) {

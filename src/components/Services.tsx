@@ -2,9 +2,10 @@ import {
   Code2, PanelsTopLeft, Paintbrush, LayoutTemplate, ShoppingBag, Store,
   Monitor, FileCode, Wrench, Search, ArrowRightLeft, BookOpen, PencilLine,
   FileDown, Sparkles , RefreshCw,
-  ArrowUpRight, Check, type LucideIcon,
+  ArrowLeft, ArrowRight, Check, type LucideIcon,
 } from 'lucide-react';
-import { services, processSteps } from '@/data';
+import { useRef } from 'react';
+import { getServiceSlug, services, processSteps } from '@/data';
 import SectionHeading from './SectionHeading';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
@@ -15,6 +16,19 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export default function Services() {
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollServices = (direction: 'left' | 'right') => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+    const card = slider.querySelector<HTMLElement>('[data-service-card]');
+    const distance = card ? card.offsetWidth + 24 : 360;
+    slider.scrollBy({
+      left: direction === 'right' ? distance : -distance,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section id="services" className="relative py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -24,14 +38,41 @@ export default function Services() {
           description="Modern, responsive and SEO-friendly websites for businesses, founders and online brands that need a clear digital presence."
         />
 
-        {/* Service cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+        {/* Horizontal service slider */}
+        <div
+          ref={sliderRef}
+          className="-mx-3 mt-10 flex w-[calc(100%+1.5rem)] snap-x snap-mandatory gap-6 overflow-x-auto px-3 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {services.map((service, i) => {
             const Icon = iconMap[service.icon] ?? Sparkles;
             return <ServiceCard key={service.id} service={service} Icon={Icon} index={i} />;
           })}
         </div>
-
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => scrollServices('left')}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-700 transition-colors hover:border-accent-500 hover:bg-accent-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            aria-label="Previous services"
+          >
+            <ArrowLeft size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollServices('right')}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-700 transition-colors hover:border-accent-500 hover:bg-accent-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            aria-label="Next services"
+          >
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+          <a
+            href="/services/"
+            className="ml-2 inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+          >
+            View all services
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -70,11 +111,13 @@ function ServiceCard({
   Icon: LucideIcon;
   index: number;
 }) {
-  const { ref, visible } = useScrollReveal();
+  const { ref, visible } = useScrollReveal<HTMLAnchorElement>();
   return (
-    <div
+    <a
       ref={ref}
-      className={`group relative rounded-2xl overflow-hidden bg-white border border-ink-100 hover:border-accent-500/30 hover:shadow-xl transition-all duration-400 ${
+      href={`/services/${getServiceSlug(service.title)}/`}
+      data-service-card
+      className={`group relative block w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-sm transition-all duration-400 hover:border-accent-500/30 hover:shadow-xl sm:w-[45%] lg:w-[30%] ${
         visible ? 'animate-fade-up' : 'opacity-0'
       }`}
       style={{ animationDelay: `${index * 80}ms` }}
@@ -116,22 +159,17 @@ function ServiceCard({
           ))}
         </ul>
 
-        <div className="flex items-center justify-between pt-3 border-t border-ink-100">
-          <span className="text-xs font-semibold text-ink-700">{service.price}</span>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            aria-label={`Ask about ${service.title}`}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-500 group-hover:bg-accent-500 group-hover:text-white transition-all duration-300"
+        <div className="flex items-center justify-between border-t border-ink-100 pt-3">
+          <span className="text-xs font-semibold text-ink-700">Explore service</span>
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-500 transition-all duration-300 group-hover:bg-accent-500 group-hover:text-white"
           >
-            <ArrowUpRight size={15} />
-          </a>
+            <ArrowRight size={15} aria-hidden="true" />
+          </span>
         </div>
       </div>
-    </div>
+    </a>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar } from 'lucide-react';
 import { projects, type ProjectCategory } from '@/data';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
@@ -15,13 +15,43 @@ const categories: Array<'All' | ProjectCategory> = [
   'Landing Page',
 ];
 
-export default function Projects() {
+export default function Projects({ standalone = false }: { standalone?: boolean }) {
   const [filter, setFilter] = useState<'All' | ProjectCategory>('All');
 
   const filtered =
     filter === 'All'
       ? projects
       : projects.filter((project) => project.categories.includes(filter));
+
+  if (standalone) {
+    return (
+      <section id="projects" className="py-10 lg:py-12">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mb-8 flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                aria-pressed={filter === cat}
+                className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  filter === cat
+                    ? 'border-ink-900 bg-ink-900 text-white'
+                    : 'border-ink-200 bg-white text-ink-600 hover:border-accent-500 hover:text-accent-500'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {filtered.map((project, i) => (
+              <ProjectCard key={`${filter}-${project.id}`} project={project} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="projects" className="relative py-20 lg:py-28">
@@ -149,7 +179,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             }}
             className="inline-flex items-center gap-1 text-sm font-semibold text-accent-500 hover:gap-2 transition-all"
           >
-            Ask about a similar project <ArrowUpRight size={14} aria-hidden="true" />
+            Ask about a similar project <ArrowRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

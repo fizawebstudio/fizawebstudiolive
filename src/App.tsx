@@ -12,6 +12,10 @@ import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import SocialRail from '@/components/SocialRail';
+import { BlogDetailPage, BlogListingPage, BlogSection } from '@/components/Blog';
+import { NotFoundPage, ServiceDetailPage, ServicesPage } from '@/components/ServicePages';
+import { blogPosts, getServiceSlug, services } from '@/data';
+import { AboutPage, ContactPage, PricingPage, ProjectsPage, SpeedCheckCTA } from '@/components/InnerPages';
 
 function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -48,24 +52,101 @@ function ScrollProgress() {
   );
 }
 
-export default function App() {
-  return (
-    <div className="min-h-screen bg-white text-ink-900">
-      <ScrollProgress />
-      <SocialRail />
-      <Navbar />
-      <main id="main-content" tabIndex={-1}>
+export default function App({ initialPath }: { initialPath?: string } = {}) {
+  const path = (initialPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname)).replace(/\/+$/, '') || '/';
+  const isHome = path === '/';
+  const serviceDetail = path.startsWith('/services/') ? path.slice('/services/'.length) : null;
+  const blogDetail = path.startsWith('/blog/') ? path.slice('/blog/'.length) : null;
+
+  useEffect(() => {
+    let title = 'Fiza Web Studio | Freelance Web Developer';
+    let description = 'Modern, responsive websites for businesses, professionals and online brands.';
+
+    if (path === '/services') {
+      title = 'Website Development Services | Fiza Web Studio';
+      description = 'Explore website development, WordPress, Shopify, redesign and eCommerce services.';
+    } else if (path === '/about') {
+      title = 'About Fiza Web Studio | Freelance Web Developer';
+      description = 'Learn about Fiza Asif, web development expertise and the process behind each project.';
+    } else if (path === '/pricing') {
+      title = 'Website Pricing & Packages | Fiza Web Studio';
+      description = 'Explore starting website packages and discuss a tailored project quote.';
+    } else if (path === '/projects') {
+      title = 'Website Portfolio | Fiza Web Studio';
+      description = 'View recent WordPress, Shopify and business website projects.';
+    } else if (path === '/contact') {
+      title = 'Contact Fiza Web Studio';
+      description = 'Start a website, redesign, Shopify or eCommerce project with Fiza Web Studio.';
+    } else if (serviceDetail) {
+      const service = services.find((item) => getServiceSlug(item.title) === serviceDetail);
+      if (service) {
+        title = `${service.title} | Fiza Web Studio`;
+        description = service.description;
+      }
+    } else if (path === '/blog') {
+      title = 'Website Tips & Articles | Fiza Web Studio';
+      description = 'Practical advice on website planning, performance, eCommerce and SEO.';
+    } else if (blogDetail) {
+      const post = blogPosts.find((item) => item.slug === blogDetail);
+      if (post) {
+        title = `${post.title} | Fiza Web Studio`;
+        description = post.excerpt;
+      }
+    }
+
+    document.title = title;
+    const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    descriptionTag?.setAttribute('content', description);
+    const canonicalTag = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    canonicalTag?.setAttribute('href', `https://fizawebstudio.vercel.app${path === '/' ? '/' : `${path}/`}`);
+  }, [path, serviceDetail, blogDetail]);
+
+  let pageContent;
+  if (isHome) {
+    pageContent = (
+      <>
         <Hero />
         <Marquee />
         <Services />
+        <SpeedCheckCTA />
         <Pricing />
         <Projects />
+        <About />
         <TechMarquee />
         <Process />
-        <About />
         {/* <Testimonials /> */}
         <FAQ />
+        <BlogSection />
         <Contact />
+      </>
+    );
+  } else if (path === '/services') {
+    pageContent = <ServicesPage />;
+  } else if (serviceDetail) {
+    pageContent = <ServiceDetailPage slug={serviceDetail} />;
+  } else if (path === '/blog') {
+    pageContent = <BlogListingPage />;
+  } else if (blogDetail) {
+    pageContent = <BlogDetailPage slug={blogDetail} />;
+  } else if (path === '/about') {
+    pageContent = <AboutPage />;
+  } else if (path === '/pricing') {
+    pageContent = <PricingPage />;
+  } else if (path === '/projects') {
+    pageContent = <ProjectsPage />;
+  } else if (path === '/contact') {
+    pageContent = <ContactPage />;
+  } else {
+    pageContent = <NotFoundPage />;
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-ink-900">
+      <ScrollProgress />
+      {isHome && <SocialRail />}
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        {pageContent}
       </main>
       <Footer />
     </div>

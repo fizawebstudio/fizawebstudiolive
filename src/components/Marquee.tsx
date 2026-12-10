@@ -1,4 +1,5 @@
 import { services } from '@/data';
+import { Sparkles } from 'lucide-react';
 
 function ServiceList({ decorative = false }: { decorative?: boolean }) {
   return (
@@ -9,10 +10,10 @@ function ServiceList({ decorative = false }: { decorative?: boolean }) {
     >
       {services.map(({ id, title }) => (
         <li key={id} className="flex shrink-0 items-center gap-8 sm:gap-12 lg:gap-14">
-          <span className="whitespace-nowrap font-display text-sm font-semibold text-ink-600 transition-colors hover:text-accent-500 sm:text-base">
+          <span className="whitespace-nowrap font-display text-lg font-semibold text-ink-600 transition-colors hover:text-accent-500 sm:text-xl">
             {title}
           </span>
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-500" />
+          <Sparkles aria-hidden="true" size={18} className="shrink-0 fill-accent-500 text-accent-500" />
         </li>
       ))}
     </ul>
@@ -23,9 +24,9 @@ export default function Marquee() {
   return (
     <section
       aria-label="Web development services"
-      className="relative overflow-hidden border-y border-ink-100 bg-ink-50 py-5 sm:py-6"
+      className="relative overflow-hidden border-y border-ink-100 bg-ink-50 py-6 sm:py-7"
     >
-      <div className="group flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
+      <div className="group flex w-max animate-marquee-slow hover:[animation-play-state:paused] motion-reduce:animate-none">
         <ServiceList />
         <ServiceList decorative />
       </div>

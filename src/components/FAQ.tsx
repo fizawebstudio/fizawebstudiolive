@@ -8,7 +8,7 @@ export default function FAQ() {
   const [openId, setOpenId] = useState<number | null>(1);
 
   return (
-    <section id="faq" className="relative py-20 lg:py-28">
+    <section id="faq" className="relative py-20 lg:py-25 bg-[#fcf9f1]">
       <div className="max-w-4xl mx-auto px-6 lg:px-10">
         <SectionHeading
           eyebrow="FAQ"

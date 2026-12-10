@@ -1,10 +1,9 @@
-import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 
 const packages = [
   {
     name: 'Starter Website',
-    price: '$199',
     description: 'A polished online home for a new business or personal brand.',
     service: 'Web Development',
     features: [
@@ -17,7 +16,6 @@ const packages = [
   },
   {
     name: 'Business Website',
-    price: '$399',
     description: 'A complete, professional website built to support your business.',
     service: 'Custom Website Development',
     popular: true,
@@ -31,7 +29,6 @@ const packages = [
   },
   {
     name: 'eCommerce Website',
-    price: '$699',
     description: 'A customer-friendly online store with the essentials to get selling.',
     service: 'eCommerce Development',
     features: [
@@ -47,11 +44,11 @@ const packages = [
 const additionalServices = [
   'Landing Page Development',
   'Website Redesign',
+  'SEO',
   'Website Maintenance',
   'Speed Optimization',
   'Bug Fixes',
   'Website Migration',
-  'SEO Setup',
 ];
 
 const contactServiceEvent = 'fiza:contact-service-selection';
@@ -60,47 +57,46 @@ function scrollToContact() {
   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 }
 
-export default function Pricing() {
+export default function Pricing({ standalone = false }: { standalone?: boolean }) {
   const startPackage = (service: string) => {
     window.dispatchEvent(new CustomEvent(contactServiceEvent, { detail: service }));
     scrollToContact();
   };
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-[#fcf9f1] py-20 lg:py-28">
+    <section id="pricing" className={`relative overflow-hidden bg-[#fcf9f1] ${standalone ? 'py-12 lg:py-16' : 'py-20 lg:py-28'}`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accent-500/[0.04] via-transparent to-transparent"
       />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <SectionHeading
-          eyebrow="Pricing & Packages"
-          title={<>Thoughtful packages for your <span className="text-accent-500">next website</span></>}
-          description="Choose a starting point for your project. Each package can be tailored to your goals, content and requirements."
-        />
+        {!standalone && (
+          <SectionHeading
+            eyebrow="Pricing & Packages"
+            title={<>Thoughtful packages for your <span className="text-accent-500">next website</span></>}
+            description="Choose a starting point for your project. Each package can be tailored to your goals, content and requirements."
+          />
+        )}
 
-        <div className="mt-12 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className={`${standalone ? '' : 'mt-12'} grid items-stretch gap-5 md:grid-cols-3 lg:gap-6`}>
           {packages.map((item) => (
             <article
               key={item.name}
-              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
+              className={`group relative flex h-full flex-col rounded-2xl border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
                 item.popular
                   ? 'border-accent-500/50 shadow-accent-500/10 lg:-translate-y-2 lg:shadow-lg'
                   : 'border-ink-100 hover:border-accent-500/30'
               }`}
             >
               {item.popular && (
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent-300 via-accent-500 to-accent-300" />
-              )}
-              <div className="mb-5 flex min-h-7 items-center justify-between gap-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
-                  {item.popular ? 'Most Popular' : 'Website Package'}
+                <span className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-accent-400 to-accent-600 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-md">
+                  Most Popular
                 </span>
-                {item.popular && (
-                  <span className="rounded-full bg-accent-500/10 px-2.5 py-1 text-[10px] font-semibold text-accent-500">
-                    Best fit for growing teams
-                  </span>
-                )}
+              )}
+              <div className="mb-5 min-h-7">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
+                  {item.popular ? 'Business Package' : 'Website Package'}
+                </span>
               </div>
 
               <h3 className="font-display text-xl font-bold tracking-tight text-ink-900">
@@ -110,14 +106,11 @@ export default function Pricing() {
                 {item.description}
               </p>
 
-              <div className="mt-6 border-b border-ink-100 pb-6">
-                <p className="font-display text-4xl font-bold tracking-tight text-ink-900">
-                  {item.price}
-                  <span className="ml-2 align-middle font-body text-xs font-medium text-ink-500">
-                    USD
-                  </span>
+              <div className="mt-6 min-h-[112px] border-b border-ink-100 pb-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Starting from</p>
+                <p className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-accent-500">
+                  Let’s Discuss Your Requirements
                 </p>
-                <p className="mt-1 text-xs text-ink-500">Starting project price</p>
               </div>
 
               <ul className="my-6 flex-1 space-y-3">
@@ -137,18 +130,34 @@ export default function Pricing() {
                 }}
                 className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 ${
                   item.popular
-                    ? 'bg-accent-500 text-white shadow-sm hover:bg-accent-600'
+                    ? 'bg-gradient-to-r from-accent-500 to-accent-600 text-white shadow-md shadow-accent-500/20 hover:brightness-105'
                     : 'border border-ink-200 bg-white text-ink-800 hover:border-accent-500 hover:text-accent-500'
                 }`}
               >
                 Get Started
-                <ArrowUpRight size={16} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </article>
           ))}
         </div>
 
-        <div className="group relative mt-7 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl border border-accent-500/15 bg-gradient-to-br from-white via-white to-accent-500/[0.07] p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:px-7">
+        <div className="mx-auto mt-7 flex w-fit max-w-full items-center justify-center gap-3 rounded-2xl border border-ink-100 bg-white px-5 py-4 text-left shadow-sm sm:px-6">
+          <Sparkles size={18} className="shrink-0 text-accent-500" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-ink-500">
+            Not sure which plan fits?{' '}
+            <a
+              href="https://cal.com/fiza-web-studio-ta8hts/15min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink-700 underline decoration-accent-300 underline-offset-4 hover:text-accent-500"
+            >
+              Book a free consultation
+            </a>{' '}
+            and we’ll recommend the right solution for your goals.
+          </p>
+        </div>
+
+        <div className="group relative mt-10 flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl border border-accent-500/15 bg-gradient-to-br from-white via-white to-accent-500/[0.07] p-7 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:px-8 sm:py-8">
           <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-36 w-36 rounded-full bg-accent-500/[0.07] blur-2xl" />
           <div className="relative flex items-start gap-4 text-center sm:text-left">
             <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
@@ -163,17 +172,26 @@ export default function Pricing() {
             </p>
             </div>
           </div>
-          <a
-            href="#contact"
-            onClick={(event) => {
-              event.preventDefault();
-              scrollToContact();
-            }}
-            className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
-          >
-            Start a Project
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          <div className="relative flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                startPackage('Custom Website Development');
+              }}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            >
+              Start a Custom Project <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href="https://wa.me/923127195206"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-accent-500/30 bg-white px-4 py-2.5 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-50 hover:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            >
+              <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+            </a>
+          </div>
         </div>
 
         <div className="mt-10 border-t border-ink-200/70 pt-8">

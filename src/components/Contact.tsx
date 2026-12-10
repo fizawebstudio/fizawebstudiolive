@@ -10,7 +10,7 @@ const contactInfo = [
   { icon: Clock, label: 'Availability', value: 'Available anytime — replies within a few hours' },
 ];
 
-export default function Contact() {
+export default function Contact({ standalone = false }: { standalone?: boolean }) {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', services: '', message: '',
   });
@@ -62,15 +62,17 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 lg:py-28 bg-[#fcf9f1]">
+    <section id="contact" className={`relative ${standalone ? 'py-10 lg:py-14' : 'py-20 lg:py-28'} ${standalone ? 'bg-white' : 'bg-[#fcf9f1]'}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <SectionHeading
-          eyebrow="Contact"
-          title={<>Let's build something <span className="text-accent-500">great together</span></>}
-          description="Have a project in mind? Fill out the form below and I'll get back to you within 24 hours. Tell me about your business, website or project. Share what you need, what you want to improve and what you want your website to achieve."
-        />
+        {!standalone && (
+          <SectionHeading
+            eyebrow="Contact"
+            title={<>Let's build something <span className="text-accent-500">great together</span></>}
+            description="Have a project in mind? Fill out the form below and I'll get back to you within 24 hours. Tell me about your business, website or project. Share what you need, what you want to improve and what you want your website to achieve."
+          />
+        )}
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 mt-14">
+        <div className={`grid lg:grid-cols-12 gap-8 lg:gap-12 ${standalone ? '' : 'mt-14'}`}>
           {/* Left: Info */}
           <div ref={ref} className={`lg:col-span-5 space-y-5 ${visible ? 'animate-fade-up' : 'opacity-0'}`}>
             <div>
@@ -246,7 +248,7 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
                 </p>
               )}
               {status === 'error' && (
-                <p role="alert" className="text-center text-sm text-red-500 font-medium animate-fade-in">
+                <p role="alert" className="text-center text-sm text-accent-600 font-medium animate-fade-in">
                   Something went wrong. Please try again or email me directly.
                 </p>
               )}

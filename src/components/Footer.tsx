@@ -23,35 +23,21 @@ export default function Footer() {
   return (
     <footer className="relative pt-16 pb-8 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Top CTA banner */}
-        <div className="relative rounded-2xl overflow-hidden bg-ink-900 p-8 lg:p-12 mb-12 text-center">
+        {/* Previous footer CTA banner */}
+        <div className="relative mb-12 overflow-hidden rounded-2xl bg-ink-900 p-8 text-center lg:p-12">
           <div className="absolute inset-0 bg-gradient-to-br from-accent-500/10 to-transparent" />
           <div className="relative">
-            <h3 className="font-display font-bold text-2xl lg:text-4xl text-white mb-3 leading-tight">
+            <h3 className="mb-3 font-display text-2xl font-bold leading-tight text-white lg:text-4xl">
               Ready to start your <span className="text-accent-500">next web project?</span>
             </h3>
-            <p className="text-ink-300 max-w-2xl mx-auto mb-6 text-sm">
+            <p className="mx-auto mb-6 max-w-2xl text-sm text-ink-300">
               Book a 15-minute call to talk through your goals, or get in touch to start your next web project.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href="https://cal.com/fiza-web-studio-ta8hts/15min"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
-              >
-                <CalendarDays size={17} aria-hidden="true" />
-                Book a 15-Minute Call
-                <ArrowUpRight size={16} aria-hidden="true" />
+              <a href="https://cal.com/fiza-web-studio-ta8hts/15min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600">
+                <CalendarDays size={17} aria-hidden="true" /> Book a 15-Minute Call <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center justify-center rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900"
-              >
+              <a href="/contact/" className="inline-flex items-center justify-center rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5">
                 Start a Project
               </a>
             </div>
@@ -62,7 +48,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-ink-100">
           {/* Brand */}
           <div className="md:col-span-5 space-y-3">
-            <a href="#home" className="flex items-center gap-2.5 group w-fit">
+            <a href="/" className="flex items-center gap-2.5 group w-fit">
               <img
                 src="/logo.png.webp"
                 alt="Fiza Web Studio"
@@ -96,14 +82,15 @@ export default function Footer() {
               Explore
             </h4>
             <ul className="space-y-2">
+              <li>
+                <a href="/services/" className="text-sm text-ink-500 transition-colors hover:text-accent-500">
+                  Services
+                </a>
+              </li>
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
-                    }}
                     className="text-sm text-ink-500 hover:text-accent-500 transition-colors"
                   >
                     {link.label}

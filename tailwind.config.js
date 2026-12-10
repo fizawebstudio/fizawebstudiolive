@@ -55,6 +55,7 @@ export default {
         'scale-in': 'scaleIn 0.5s ease-out forwards',
         'slide-right': 'slideRight 0.6s ease-out forwards',
         'marquee': 'marquee 30s linear infinite',
+        'marquee-slow': 'marquee 48s linear infinite',
         'float': 'float 6s ease-in-out infinite',
         'pulse-slow': 'pulseSlow 4s ease-in-out infinite',
         'float-card': 'floatCard 5s ease-in-out infinite',

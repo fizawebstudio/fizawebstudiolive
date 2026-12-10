@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Monitor, SearchCheck, ShoppingCart, LayoutTemplate } from 'lucide-react';
+import { ArrowRight, Monitor, SearchCheck, ShoppingCart, LayoutTemplate } from 'lucide-react';
 
 const highlights = [
   {
@@ -34,7 +34,7 @@ const subText =
 
 export default function Hero({ id = 'home' }: { id?: string }) {
   return (
-    <section id={id} className="relative min-h-screen flex items-center pt-32 pb-16 overflow-hidden">
+    <section id={id} className="relative min-h-screen flex items-center pt-36 pb-16 overflow-hidden">
       {/* Animated background orbs */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-accent-500/10 blur-[100px] animate-pulse-slow" />
@@ -66,7 +66,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 hover:shadow-lg hover:shadow-accent-500/30 hover:-translate-y-0.5 transition-all duration-300"
               >
                 View My Projects
-                <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
               </a>
               <a
                 href="#contact"
