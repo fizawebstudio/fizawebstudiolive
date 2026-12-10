@@ -28,7 +28,15 @@ export function ServicesPage() {
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {services.map((service) => (
             <article key={service.id} className="group flex flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white transition-all hover:-translate-y-1 hover:border-accent-500/30 hover:shadow-xl">
-              <img src={service.image} alt="" className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async" />
+              <img
+                src={service.image}
+                alt={`${service.title} service`}
+                width={800}
+                height={540}
+                className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="font-display text-lg font-bold text-ink-900">{service.title}</h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-500">{service.description}</p>
@@ -114,6 +122,25 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
                   <span className="pt-1 text-sm font-medium text-ink-700">{feature}</span>
                 </div>
               ))}
+            </div>
+            <div className="mt-10">
+              <h2 className="font-display text-xl font-bold text-ink-900 sm:text-2xl">
+                Frequently asked questions
+              </h2>
+              <div className="mt-5 space-y-3">
+                {[
+                  [`What is included in ${service.title}?`, service.features.join(', ') + '.'],
+                  [`Can ${service.title} be tailored to my business?`, 'Yes. The scope, content, features and implementation are planned around your goals, audience and requirements.'],
+                  [`How do I request ${service.title}?`, 'Share your project goals, timeline and required features through the contact form or WhatsApp.'],
+                ].map(([question, answer]) => (
+                  <details key={question} className="group rounded-xl border border-ink-100 bg-white px-5 py-4">
+                    <summary className="cursor-pointer list-none font-display text-sm font-semibold text-ink-900">
+                      {question}
+                    </summary>
+                    <p className="mt-3 text-sm leading-7 text-ink-500">{answer}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
           <aside className="h-fit rounded-2xl border border-ink-100 bg-ink-50/70 p-6 lg:sticky lg:top-28">

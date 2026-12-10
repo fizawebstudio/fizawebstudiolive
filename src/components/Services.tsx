@@ -17,7 +17,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export default function Services() {
   return (
-    <section id="services" className="relative pt-8 pb-0 lg:pt-8 lg:pb-0">
+    <section id="services" className="relative pt-20 pb-0 lg:pt-28 lg:pb-0">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <SectionHeading
           eyebrow="Services"

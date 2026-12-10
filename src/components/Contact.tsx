@@ -12,9 +12,9 @@ const contactInfo = [
 
 export default function Contact({ standalone = false }: { standalone?: boolean }) {
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', services: '', message: '',
+    name: '', email: '', phone: '', services: '', message: '', website: '',
   });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'saved' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const { ref, visible } = useScrollReveal();
 
   useEffect(() => {
@@ -33,26 +33,28 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
     setStatus('sending');
 
     try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
-      if (!supabaseUrl) {
-        throw new Error('VITE_SUPABASE_URL is not configured');
-      }
-
-      const apiUrl = `${supabaseUrl}/functions/v1/send-contact-email`;
-
-      const response = await fetch(apiUrl, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
 
-      const result: { success?: boolean; emailSent?: boolean; error?: string } = await response.json();
-      if (!response.ok || result.success !== true) {
-        throw new Error(result.error || 'Failed to send message');
+      const result: { success?: boolean; emailSent?: boolean; error?: string } = await response
+        .json()
+        .catch(() => ({ error: 'Unable to send message' }));
+      if (!response.ok || result.success !== true || result.emailSent !== true) {
+        throw new Error(result.error || 'Unable to send message');
       }
 
-      setStatus(result.emailSent === false ? 'saved' : 'sent');
-      setForm({ name: '', email: '', phone: '', services: '', message: '' });
+      const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+      analyticsWindow.dataLayer ??= [];
+      analyticsWindow.dataLayer.push({
+        event: 'generate_lead',
+        form_name: 'contact',
+        service: form.services || 'Not specified',
+      });
+      setStatus('sent');
+      setForm({ name: '', email: '', phone: '', services: '', message: '', website: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       console.error('Contact form submission failed:', error);
@@ -140,6 +142,18 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
               className="bg-white rounded-2xl p-6 lg:p-8 border border-ink-100 shadow-sm space-y-5"
               aria-busy={status === 'sending'}
             >
+              <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                />
+              </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <Field
                   label="Your Name"
@@ -217,7 +231,7 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
               {/* Submit */}
               <button
                 type="submit"
-                disabled={status === 'sending' || status === 'sent' || status === 'saved'}
+                disabled={status === 'sending' || status === 'sent'}
                 className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-colors duration-300 disabled:cursor-not-allowed"
               >
                 {status === 'idle' && (
@@ -229,9 +243,6 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
                 {status === 'sent' && (
                   <><CheckCircle2 size={16} /> Message Sent!</>
                 )}
-                {status === 'saved' && (
-                  <><CheckCircle2 size={16} /> Inquiry Saved</>
-                )}
                 {status === 'error' && (
                   <><AlertCircle size={16} /> Failed — Try Again</>
                 )}
@@ -240,11 +251,6 @@ Whether you need a new WordPress website, Shopify store, landing page or improve
               {status === 'sent' && (
                 <p role="status" aria-live="polite" className="text-center text-sm text-green-600 font-medium animate-fade-in">
                   Thanks! I'll get back to you within 24 hours.
-                </p>
-              )}
-              {status === 'saved' && (
-                <p role="status" aria-live="polite" className="text-center text-sm text-amber-600 font-medium animate-fade-in">
-                  Your inquiry was saved. The email notification will be delivered shortly.
                 </p>
               )}
               {status === 'error' && (

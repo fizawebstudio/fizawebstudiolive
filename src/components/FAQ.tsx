@@ -55,6 +55,7 @@ function FAQItem({
       style={{ animationDelay: `${index * 50}ms` }}
     >
       <button
+        type="button"
         onClick={onToggle}
         className="w-full flex items-center justify-between gap-4 p-5 text-left"
         aria-expanded={isOpen}
@@ -65,11 +66,11 @@ function FAQItem({
         }`}>
           {faq.question}
         </span>
-        <div className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${
+        <span className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-300 ${
           isOpen ? 'bg-accent-500 text-white' : 'bg-ink-100 text-ink-500'
         }`}>
           {isOpen ? <Minus size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
-        </div>
+        </span>
       </button>
       <div
         id={`faq-answer-${faq.id}`}

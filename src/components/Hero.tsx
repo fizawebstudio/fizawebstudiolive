@@ -54,7 +54,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
             </h1>
 
             <p className="text-base text-ink-500 max-w-xl leading-relaxed animate-fade-up animation-delay-200">
-              I'm Fiza Asif, a freelance web developer with 6 years of experience specializing in WordPress, Shopify, WooCommerce, and Wix website development. I create modern, responsive, and SEO-friendly websites that help businesses establish a strong online presence, attract customers, and grow their brands.
+              I'm Fiza Asif, a freelance web developer in Pakistan specializing in WordPress, Shopify, WooCommerce, Wix and custom website development. I create modern, responsive and SEO-friendly websites that help small businesses and growing brands attract customers and build a stronger online presence.
             </p>
             <div className="flex flex-wrap items-center gap-4 animate-fade-up animation-delay-300">
               <a
@@ -69,11 +69,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
                 <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
               </a>
               <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                href="/contact/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ink-200 text-ink-700 font-semibold text-sm hover:border-accent-500 hover:text-accent-500 hover:-translate-y-0.5 transition-all duration-300"
               >
                 Start a Project

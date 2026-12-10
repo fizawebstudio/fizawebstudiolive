@@ -148,6 +148,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4">
              <button
+              type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="w-9 h-9 rounded-lg border border-ink-100 flex items-center justify-center text-ink-500 hover:text-accent-500 hover:border-accent-500 transition-colors"
               aria-label="Back to top"

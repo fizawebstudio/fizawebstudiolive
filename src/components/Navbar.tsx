@@ -66,7 +66,6 @@ export default function Navbar() {
     if (href === '/contact/') return activePath === '/contact';
     if (href === '/#projects') return activePath === '/' && typeof window !== 'undefined' && window.location.hash === '#projects';
     if (href === '/#about') return activePath === '/' && typeof window !== 'undefined' && window.location.hash === '#about';
-    if (href === '/#contact') return activePath === '/' && typeof window !== 'undefined' && window.location.hash === '#contact';
     return false;
   };
 

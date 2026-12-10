@@ -13,7 +13,7 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: App }, { blogPosts, faqs, getServiceSlug, services }] = await Promise.all([
+  const [{ default: App }, { blogPosts, faqs, getServiceSeoMetadata, getServiceSlug, services }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/data.ts'),
   ]);
@@ -74,7 +74,11 @@ try {
     if (includeStructuredData) {
       const structuredData = {
         '@context': 'https://schema.org',
-        '@graph': [
+        '@graph': [],
+      };
+
+      if (path === '/') {
+        structuredData['@graph'].push(
           {
             '@type': 'FAQPage',
             '@id': `${canonicalUrl}#faq`,
@@ -106,9 +110,9 @@ try {
                 provider: { '@id': `${canonicalUrl}#person` },
               },
             })),
-          },
-        ],
-      };
+          }
+        );
+      }
       if (path.startsWith('/services/')) {
         const service = services.find((item) => getServiceSlug(item.title) === path.slice('/services/'.length));
         if (service) {
@@ -134,6 +138,36 @@ try {
               { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl },
             ],
           });
+          structuredData['@graph'].push({
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: `What is included in ${service.title}?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: service.features.join(', ') + '.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: `Can ${service.title} be tailored to my business?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `Yes. The scope, content, features and implementation are planned around your goals and requirements.`,
+                },
+              },
+              {
+                '@type': 'Question',
+                name: `How do I request ${service.title}?`,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: `Use the contact form or WhatsApp to share your project goals, timeline and required deliverables.`,
+                },
+              },
+            ],
+          });
         }
       }
       if (path.startsWith('/blog/') && path !== '/blog') {
@@ -154,7 +188,30 @@ try {
             publisher: { '@id': 'https://fizawebstudio.vercel.app/#website' },
             mainEntityOfPage: canonicalUrl,
           });
+          structuredData['@graph'].push({
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fizawebstudio.vercel.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://fizawebstudio.vercel.app/blog/' },
+              { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl },
+            ],
+          });
         }
+      }
+      if (['/about', '/pricing', '/projects', '/contact'].includes(path)) {
+        const names = {
+          '/about': 'About',
+          '/pricing': 'Pricing',
+          '/projects': 'Projects',
+          '/contact': 'Contact',
+        };
+        structuredData['@graph'].push({
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fizawebstudio.vercel.app/' },
+            { '@type': 'ListItem', position: 2, name: names[path], item: canonicalUrl },
+          ],
+        });
       }
       const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
       const structuredDataScript = `<script id="content-structured-data" type="application/ld+json">${structuredDataJson}</script>`;
@@ -178,19 +235,22 @@ try {
   const pages = [
     {
       path: '/',
-      title: 'Fiza Asif | WordPress & Shopify Developer',
-      description: 'Fiza Asif is a web developer specializing in WordPress, custom websites, Shopify themes, WooCommerce, Wix and website optimization.',
+      title: 'Freelance Web Developer in Pakistan | Fiza Web Studio',
+      description: 'Hire Fiza Asif, a freelance web developer in Pakistan, for WordPress, Shopify, WooCommerce, Wix and custom website development.',
     },
     {
       path: '/services',
       title: 'Website Development Services | Fiza Web Studio',
       description: 'Explore website development, WordPress, Shopify, redesign and eCommerce services.',
     },
-    ...services.map((service) => ({
-      path: `/services/${getServiceSlug(service.title)}`,
-      title: `${service.title} | Fiza Web Studio`,
-      description: service.description,
-    })),
+    ...services.map((service) => {
+      const seo = getServiceSeoMetadata(service.title, service.description);
+      return {
+        path: `/services/${getServiceSlug(service.title)}`,
+        title: seo.title,
+        description: seo.description,
+      };
+    }),
     {
       path: '/blog',
       title: 'Website Tips & Articles | Fiza Web Studio',
@@ -229,7 +289,9 @@ try {
       page.path === '/' ||
       page.path === '/services' ||
       page.path.startsWith('/services/') ||
-      page.path.startsWith('/blog/')
+      page.path === '/blog' ||
+      page.path.startsWith('/blog/') ||
+      ['/about', '/pricing', '/projects', '/contact'].includes(page.path)
     );
   }
 

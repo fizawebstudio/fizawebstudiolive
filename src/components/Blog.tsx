@@ -8,7 +8,7 @@ function BlogCard({ post }: { post: (typeof blogPosts)[number] }) {
     <a href={`/blog/${post.slug}/`} aria-label={`Read ${post.title}`} className="block">
       <article className="group overflow-hidden rounded-2xl border border-ink-100 bg-white transition-all hover:-translate-y-1 hover:border-accent-500/30 hover:shadow-xl">
         <div className="overflow-hidden">
-          <img src={post.image} alt="" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
+          <img src={post.image} alt={post.title} width={800} height={500} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
         </div>
         <div className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-500">
@@ -115,7 +115,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
         </header>
 
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <img src={post.image} alt="" className="-mt-2 aspect-[16/8] w-full rounded-2xl border border-ink-100 object-cover shadow-lg sm:rounded-3xl" loading="eager" />
+          <img src={post.image} alt={post.title} width={1200} height={600} className="-mt-2 aspect-[16/8] w-full rounded-2xl border border-ink-100 object-cover shadow-lg sm:rounded-3xl" loading="eager" decoding="async" />
         </div>
 
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14 lg:py-16">

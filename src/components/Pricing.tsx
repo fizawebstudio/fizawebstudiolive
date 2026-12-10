@@ -120,11 +120,12 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
               </ul>
 
               <a
-                href={standalone ? '/contact/' : '#contact'}
+                href="/contact/"
                 onClick={(event) => {
-                  if (standalone) return;
-                  event.preventDefault();
-                  startPackage(item.service);
+                  if (!standalone) {
+                    event.preventDefault();
+                    startPackage(item.service);
+                  }
                 }}
                 className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 ${
                   item.popular
@@ -177,11 +178,12 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
           </div>
           <div className="relative flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
             <a
-              href={standalone ? '/contact/' : '#contact'}
+              href="/contact/"
               onClick={(event) => {
-                if (standalone) return;
-                event.preventDefault();
-                startPackage('Custom Website Development');
+                if (!standalone) {
+                  event.preventDefault();
+                  startPackage('Custom Website Development');
+                }
               }}
               className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 ${
                 standalone

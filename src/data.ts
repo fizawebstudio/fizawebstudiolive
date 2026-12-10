@@ -147,6 +147,29 @@ export function getServiceSlug(title: string) {
     .replace(/^-|-$/g, '');
 }
 
+export function getServiceSeoMetadata(title: string, description: string) {
+  const keywordMap: Record<string, { primary: string; secondary: string }> = {
+    'Web Development': { primary: 'Custom Website Development', secondary: 'Responsive web development services' },
+    'WordPress Development': { primary: 'WordPress Developer in Pakistan', secondary: 'Custom WordPress website development' },
+    'Website Redesign': { primary: 'Website Redesign Services', secondary: 'Responsive website redesign' },
+    'Landing Page Development': { primary: 'Landing Page Development', secondary: 'Lead generation landing pages' },
+    'Custom Website Development': { primary: 'Custom Website Development', secondary: 'Tailored business websites' },
+    'Shopify Development': { primary: 'Shopify Developer in Pakistan', secondary: 'Shopify store development' },
+    'eCommerce Development': { primary: 'eCommerce Website Development', secondary: 'WooCommerce development' },
+    'Wix Development': { primary: 'Wix Website Developer', secondary: 'Responsive Wix websites' },
+    'PSD to WordPress': { primary: 'PSD to WordPress Conversion', secondary: 'Responsive WordPress implementation' },
+    'Website Maintenance & Bug Fixes': { primary: 'WordPress Website Maintenance', secondary: 'Website bug fixes and support' },
+    'Website SEO & Speed Optimization': { primary: 'Website SEO and Speed Optimization', secondary: 'Core Web Vitals and on-page SEO' },
+    'Website Migration': { primary: 'Website Migration Services', secondary: 'Hosting and platform migration' },
+  };
+
+  const keywords = keywordMap[title] ?? { primary: title, secondary: 'Professional web development services' };
+  return {
+    title: `${keywords.primary} | Fiza Web Studio`,
+    description: `${description.slice(0, 145).trim().replace(/\s+$/, '')} | Pakistan and worldwide.`,
+  };
+}
+
 export const blogPosts = [
   {
     slug: 'choosing-the-right-website-platform',

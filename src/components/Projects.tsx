@@ -30,6 +30,7 @@ export default function Projects({ standalone = false }: { standalone?: boolean 
           <div className="mb-8 flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat}
                 onClick={() => setFilter(cat)}
                 aria-pressed={filter === cat}
@@ -82,6 +83,7 @@ export default function Projects({ standalone = false }: { standalone?: boolean 
                 <div className="flex flex-wrap gap-2">
                 {categories.map((cat) => (
                   <button
+                    type="button"
                     key={cat}
                     onClick={() => setFilter(cat)}
                     aria-pressed={filter === cat}
@@ -172,11 +174,7 @@ function ProjectCard({ project, index, standalone = false }: { project: typeof p
             ))}
           </div>
           <a
-            href={standalone ? '/contact/' : '#contact'}
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            href="/contact/"
             className="inline-flex items-center gap-1 text-sm font-semibold text-accent-500 hover:gap-2 transition-all"
           >
             Ask about a similar project <ArrowRight size={14} aria-hidden="true" />

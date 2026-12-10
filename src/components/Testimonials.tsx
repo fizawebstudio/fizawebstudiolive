@@ -53,6 +53,7 @@ export default function Testimonials() {
               <div className="grid grid-cols-2 gap-2">
                 {testimonials.map((t, i) => (
                   <button
+                    type="button"
                     key={t.id}
                     onClick={() => setActive(i)}
                     className={`text-left p-2 rounded-xl border transition-all duration-300 ${
@@ -127,6 +128,7 @@ export default function Testimonials() {
                 <div className="flex gap-1.5">
                   {testimonials.map((_, i) => (
                     <button
+                      type="button"
                       key={i}
                       onClick={() => setActive(i)}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
@@ -138,6 +140,7 @@ export default function Testimonials() {
                 </div>
                 <div className="flex gap-2">
                   <button
+                    type="button"
                     onClick={prev}
                     className="w-9 h-9 rounded-lg border border-ink-100 flex items-center justify-center text-ink-600 hover:text-accent-500 hover:border-accent-500 transition-all"
                     aria-label="Previous"
@@ -145,6 +148,7 @@ export default function Testimonials() {
                     <ChevronLeft size={16} />
                   </button>
                   <button
+                    type="button"
                     onClick={next}
                     className="w-9 h-9 rounded-lg border border-ink-100 flex items-center justify-center text-ink-600 hover:text-accent-500 hover:border-accent-500 transition-all"
                     aria-label="Next"

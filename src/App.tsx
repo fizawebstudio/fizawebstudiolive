@@ -14,7 +14,7 @@ import Footer from '@/components/Footer';
 import SocialRail from '@/components/SocialRail';
 import { BlogDetailPage, BlogListingPage, BlogSection } from '@/components/Blog';
 import { NotFoundPage, ServiceDetailPage, ServicesPage } from '@/components/ServicePages';
-import { blogPosts, getServiceSlug, services } from '@/data';
+import { blogPosts, getServiceSeoMetadata, getServiceSlug, services } from '@/data';
 import { AboutPage, ContactPage, PricingPage, ProjectsPage, SpeedCheckCTA } from '@/components/InnerPages';
 
 function ScrollProgress() {
@@ -59,6 +59,24 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const blogDetail = path.startsWith('/blog/') ? path.slice('/blog/'.length) : null;
 
   useEffect(() => {
+    const trackCtaClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      if (!href.includes('contact') && !href.startsWith('https://wa.me/') && !href.startsWith('tel:') && !href.includes('cal.com')) return;
+      const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+      analyticsWindow.dataLayer ??= [];
+      analyticsWindow.dataLayer.push({
+        event: 'cta_click',
+        cta_text: (anchor.textContent || '').trim().replace(/\s+/g, ' '),
+        cta_href: href,
+      });
+    };
+    document.addEventListener('click', trackCtaClick);
+    return () => document.removeEventListener('click', trackCtaClick);
+  }, []);
+
+  useEffect(() => {
     let title = 'Fiza Web Studio | Freelance Web Developer';
     let description = 'Modern, responsive websites for businesses, professionals and online brands.';
 
@@ -80,8 +98,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     } else if (serviceDetail) {
       const service = services.find((item) => getServiceSlug(item.title) === serviceDetail);
       if (service) {
-        title = `${service.title} | Fiza Web Studio`;
-        description = service.description;
+        const seo = getServiceSeoMetadata(service.title, service.description);
+        title = seo.title;
+        description = seo.description;
       }
     } else if (path === '/blog') {
       title = 'Website Tips & Articles | Fiza Web Studio';

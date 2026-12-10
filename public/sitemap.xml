@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://fizawebstudio.vercel.app/</loc>
-  </url>
+  <url><loc>https://fizawebstudio.vercel.app/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/web-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/wordpress-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/website-redesign/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/landing-page-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/custom-website-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/shopify-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/ecommerce-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/wix-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/psd-to-wordpress/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/website-maintenance-and-bug-fixes/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/website-seo-and-speed-optimization/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/website-migration/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/blogger-website-development/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/seo-content-writing/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/services/digital-products/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/blog/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/blog/choosing-the-right-website-platform/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/blog/website-speed-and-seo-basics/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/blog/launching-a-small-online-store/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/about/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/pricing/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/projects/</loc></url>
+  <url><loc>https://fizawebstudio.vercel.app/contact/</loc></url>
 </urlset>
