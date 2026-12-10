@@ -93,7 +93,7 @@ export const services = [
     id: 11,
     icon: 'Search',
     title: 'Website SEO & Speed Optimization',
-    description: 'Improve your website’s technical and on-page seo structure, metadata, image optimization, internal linking and speed-focused enhancements for a smoother browsing experience.',
+    description: 'Improve your website’s SEO structure, image loading, technical setup and overall speed for a smoother browsing experience.',
     features: ['Website Speed Optimization','On-Page SEO Improvements', 'Technical SEO Setup', 'Image & Asset Optimization', 'Mobile Performance Improvements'],
     price: 'Starting at custom quote',
     image: '/services/seo.webp',
@@ -135,6 +135,118 @@ export const services = [
     image: '/services/ebook.webp',
   },
   
+];
+
+export const featuredServices = services.slice(0, 6);
+
+export function getServiceSlug(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export const blogPosts = [
+  {
+    slug: 'choosing-the-right-website-platform',
+    category: 'Website Planning',
+    title: 'How to Choose the Right Website Platform for Your Business',
+    excerpt: 'Compare WordPress, Shopify and Wix by looking at your goals, content and the way you plan to manage your site.',
+    image: '/services/Web-Development.webp',
+    readTime: '6 min read',
+    published: 'Dec 10, 2026',
+    introduction: 'The best website platform is the one that fits the way your business works. Before comparing features, get clear on what the website needs to do, who will update it and what you may need as the business grows.',
+    sections: [
+      {
+        heading: 'Start with the job your website needs to do',
+        paragraphs: [
+          'A service business may need clear service pages, enquiry forms and room for helpful articles. An online store needs product management, checkout and payment options. Write down the essential tasks before choosing a platform.',
+          'Separate must-have features from nice-to-have ideas. This keeps the platform decision grounded in your actual goals instead of a long feature checklist.',
+        ],
+      },
+      {
+        heading: 'Match the platform to your content',
+        paragraphs: [
+          'WordPress is a flexible choice for content-led websites and businesses that want control over page structure. Shopify is purpose-built for selling products online and gives store owners dedicated commerce tools. Wix can suit smaller sites where a visual editor and straightforward updates are priorities.',
+          'Each platform can support different kinds of websites, but the effort and ongoing tools differ. Consider who will maintain the site and what support they need.',
+        ],
+      },
+      {
+        heading: 'Think about the next few years',
+        paragraphs: [
+          'Consider likely changes: more products, new service areas, additional editors, or integrations with other tools. Check whether the platform can support those needs without making everyday updates difficult.',
+          'A good choice balances current needs, ownership, budget and future flexibility. If the options still feel close, map one typical update on each platform before deciding.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'website-speed-and-seo-basics',
+    category: 'SEO & Performance',
+    title: 'A Practical Website Speed and SEO Checklist',
+    excerpt: 'A practical starting checklist for faster pages, clearer content and a better experience on mobile.',
+    image: '/services/seo.webp',
+    readTime: '5 min read',
+    published: 'Dec 8, 2026',
+    introduction: 'A useful website should be easy to load, understand and navigate. Speed and search optimization work best when they support real visitors rather than chasing a score in isolation.',
+    sections: [
+      {
+        heading: 'Make pages easier to load',
+        paragraphs: [
+          'Resize and compress images before uploading them, remove assets that are no longer used and avoid adding plugins or scripts without a clear purpose. Test important pages on a phone and a slower connection.',
+          'Page performance can vary by device, content and hosting. Review the pages people use most and prioritize improvements that make those visits feel smoother.',
+        ],
+      },
+      {
+        heading: 'Give every page a clear purpose',
+        paragraphs: [
+          'Use a descriptive page title, one clear main heading and useful subheadings. Write page copy for the questions your customers actually ask, then make the next step easy to find.',
+          'Link related pages together where it helps visitors continue their journey. Descriptive links are more useful than repeating generic labels.',
+        ],
+      },
+      {
+        heading: 'Check the mobile experience',
+        paragraphs: [
+          'Confirm that text is readable, buttons are easy to tap and forms are simple to complete on smaller screens. Also check that images fit their containers and no content causes horizontal scrolling.',
+          'These basics help visitors and provide a stronger foundation for ongoing SEO work. Search visibility still depends on many factors, so avoid treating any single change as a ranking guarantee.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'launching-a-small-online-store',
+    category: 'eCommerce',
+    title: 'What to Prepare Before Launching a Small Online Store',
+    excerpt: 'Get products, shipping, payments and store content organized before opening your online shop.',
+    image: '/services/eCommerce-Development.webp',
+    readTime: '5 min read',
+    published: 'Dec 5, 2026',
+    introduction: 'Launching an online store involves more than adding products. A little preparation around catalog details, delivery and customer support can make the shopping experience clearer from day one.',
+    sections: [
+      {
+        heading: 'Prepare product information',
+        paragraphs: [
+          'Gather product names, descriptions, prices, variations and clear images. Consistent details help shoppers compare products and make it easier for you to maintain the catalog.',
+          'For products with options, define how sizes, colors or other variations should be presented before adding them to the store.',
+        ],
+      },
+      {
+        heading: 'Decide on payments and delivery',
+        paragraphs: [
+          'Choose payment methods that are available to your business and customers. Set delivery areas, rates and realistic processing times, and make those details easy to find before checkout.',
+          'If you sell digital products, confirm how files are delivered and what customers should do if they need help accessing a purchase.',
+        ],
+      },
+      {
+        heading: 'Test the complete customer journey',
+        paragraphs: [
+          'Review the store on desktop and mobile, then test product selection, cart updates, checkout and confirmation messages. Check that policies and contact details are visible and easy to understand.',
+          'A launch checklist helps catch confusing steps before customers encounter them. Keep improving the store as you learn what shoppers need.',
+        ],
+      },
+    ],
+  },
 ];
 
 export type ProjectCategory =
@@ -300,9 +412,10 @@ export const processSteps = [
 ];
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/contact/' },
 ];
