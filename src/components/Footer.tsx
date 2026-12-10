@@ -24,8 +24,12 @@ export default function Footer() {
     <footer className="relative pt-16 pb-8 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Previous footer CTA banner */}
-        <div className="relative mb-12 overflow-hidden rounded-2xl bg-ink-900 p-8 text-center lg:p-12">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent-500/10 to-transparent" />
+        <div className="relative mb-12 overflow-hidden rounded-2xl bg-gradient-to-br from-[#15151a] via-ink-900 to-accent-950 p-8 text-center lg:p-12">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgb(249_115_22/28%),transparent_32%),radial-gradient(circle_at_15%_90%,rgb(249_115_22/16%),transparent_28%),linear-gradient(135deg,rgba(255,255,255,0.03),transparent)]"
+          />
+          <div aria-hidden="true" className="absolute -right-24 -top-32 h-80 w-80 rounded-full border-[32px] border-accent-500/10" />
           <div className="relative">
             <h3 className="mb-3 font-display text-2xl font-bold leading-tight text-white lg:text-4xl">
               Ready to start your <span className="text-accent-500">next web project?</span>

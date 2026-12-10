@@ -59,7 +59,7 @@ export function BlogSection() {
 export function BlogListingPage() {
   return (
     <div>
-      <section className="bg-gradient-to-br from-accent-50 via-white to-white pt-16 pb-16 sm:pt-16 sm:pb-20">
+      <section className="bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-0">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">
@@ -92,10 +92,10 @@ export function BlogDetailPage({ slug }: { slug: string }) {
   const relatedPosts = blogPosts.filter((item) => item.slug !== slug);
 
   return (
-    <div className="pt-20">
+    <div>
       <article>
-        <header className="bg-gradient-to-br from-accent-50 via-white to-white pb-12 pt-8 sm:pb-16">
-          <div className="mx-auto max-w-5xl px-6 lg:px-10">
+        <header className="bg-gradient-to-br from-accent-50 via-white to-white pb-12 pt-36 sm:pb-16">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs font-medium text-ink-500">
               <a href="/" className="hover:text-accent-500">Home</a>
               <ChevronRight size={13} aria-hidden="true" />
@@ -114,11 +114,11 @@ export function BlogDetailPage({ slug }: { slug: string }) {
           </div>
         </header>
 
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <img src={post.image} alt="" className="-mt-2 aspect-[16/8] w-full rounded-2xl border border-ink-100 object-cover shadow-lg sm:rounded-3xl" loading="eager" />
         </div>
 
-        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14 lg:py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14 lg:py-16">
           <div className="min-w-0">
             <p className="text-base leading-8 text-ink-700">{post.introduction}</p>
             <div className="mt-9 space-y-8">

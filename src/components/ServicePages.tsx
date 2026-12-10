@@ -7,7 +7,7 @@ const whatsAppLink = 'https://wa.me/923127195206';
 export function ServicesPage() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-20 pb-16 sm:pt-20 sm:pb-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-0">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">
@@ -62,8 +62,8 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
     .slice(0, 3);
 
   return (
-    <div className="pt-20">
-      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white py-14 lg:py-20">
+    <div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-0">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:px-10">
           <div>
             <div className="mb-5 flex items-center gap-2 text-xs font-medium text-ink-500">
