@@ -1,5 +1,5 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 
 type ChatLink = { label: string; url: string };
 type ChatMessage = {
@@ -115,9 +115,11 @@ export default function ChatWidget() {
         >
           <header className="flex items-center justify-between gap-3 bg-[#15151a] px-4 py-3.5 text-white">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500 text-white">
-                <Sparkles size={19} aria-hidden="true" />
-              </span>
+              <img
+                src="/F.png"
+                alt=""
+                className="h-10 w-10 rounded-full object-cover"
+              />
               <div>
                 <h2 className="font-display text-sm font-bold">Fiza Web Studio</h2>
                 <p className="mt-0.5 text-xs text-white/70">Website assistant · English &amp; Roman Urdu</p>
@@ -218,7 +220,9 @@ export default function ChatWidget() {
         aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
         aria-expanded={isOpen}
       >
-        {isOpen ? <X size={22} aria-hidden="true" /> : <MessageCircle size={23} aria-hidden="true" />}
+        {isOpen
+          ? <X size={22} aria-hidden="true" />
+          : <img src="/F.png" alt="" className="h-full w-full rounded-full object-cover" />}
       </button>
     </div>
   );
