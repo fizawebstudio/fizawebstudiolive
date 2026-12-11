@@ -50,7 +50,7 @@ export default function Hero({ id = 'home' }: { id?: string }) {
               Freelance Web Developer
             </p>
             <h1 className="w-[90%] lg:w-[calc(90%+3rem)] font-display font-bold text-[clamp(1.5rem,7vw,2.25rem)] lg:text-[clamp(2.25rem,3vw,2.75rem)] leading-[1.3] tracking-tight text-ink-900 animate-fade-up animation-delay-100">
-              Websites That Help Your               <span className="text-accent-500">Business Grow </span>
+              Websites That Help Your <span className="text-accent-500">Business Grow.</span>
             </h1>
 
             <p className="text-base text-ink-500 max-w-xl leading-relaxed animate-fade-up animation-delay-200">
