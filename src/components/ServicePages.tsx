@@ -15,7 +15,7 @@ export function ServicesPage({
   const { ref, visible } = useScrollReveal<HTMLAnchorElement>();
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-0">
+      <section className="relative overflow-hidden bg-gradient-to-br from-accent-50 via-white to-white pt-36 pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/20 bg-accent-500/10 px-3 py-1">

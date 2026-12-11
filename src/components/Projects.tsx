@@ -176,6 +176,7 @@ function ProjectCard({ project, index, standalone = false }: { project: typeof p
           <a
             href="/contact/"
             className="inline-flex items-center gap-1 text-sm font-semibold text-accent-500 hover:gap-2 transition-all"
+            aria-label={`Ask about a similar project: ${project.title}`}
           >
             Ask about a similar project <ArrowRight size={14} aria-hidden="true" />
           </a>
