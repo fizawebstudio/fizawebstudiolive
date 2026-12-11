@@ -5,15 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "node scripts/generate-chat-knowledge.mjs && vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "dev:api": "npx vercel dev"
+    "dev:api": "npx vercel dev",
+    "predev:api": "node scripts/generate-chat-knowledge.mjs",
+    "test:chat": "node --test tests/chat.test.js"
   },
   "dependencies": {
     "lucide-react": "^0.446.0",
     "nodemailer": "^10.6.6",
+    "openai": "^7.72.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "simple-icons": "^14.15.0"

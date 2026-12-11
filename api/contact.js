@@ -68,7 +68,7 @@ export default async function handler(req, res) {
 
   const gmailUser = process.env.GMAIL_USER?.trim();
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
-  const leadsToEmail = process.env.LEADS_TO_EMAIL?.trim();
+  const leadsToEmail = process.env.LEADS_TO_EMAIL?.trim() || process.env.ADMIN_EMAIL?.trim();
 
   if (!gmailUser || !gmailAppPassword || !leadsToEmail) {
     console.error('Gmail SMTP environment variables are not configured');

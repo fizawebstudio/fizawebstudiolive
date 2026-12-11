@@ -12,6 +12,7 @@ import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import SocialRail from '@/components/SocialRail';
+import ChatWidget from '@/components/ChatWidget';
 import { BlogDetailPage, BlogListingPage, BlogSection } from '@/components/Blog';
 import { NotFoundPage, ServiceDetailPage, ServicesPage } from '@/components/ServicePages';
 import { blogPosts, getServiceSeoMetadata, getServiceSlug, services } from '@/data';
@@ -168,6 +169,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         {pageContent}
       </main>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }
