@@ -44,7 +44,7 @@ async function call(handler, body, { origin = 'https://fizawebstudio.vercel.app'
 
 function modelReturning(result, onCall = () => {}) {
   return {
-    responses: {
+    interactions: {
       async create(options) {
         onCall(options);
         return { output_text: JSON.stringify(result) };
@@ -54,15 +54,15 @@ function modelReturning(result, onCall = () => {}) {
 }
 
 function setTestApiKey(testContext) {
-  const oldKey = process.env.OPENAI_API_KEY;
-  process.env.OPENAI_API_KEY = 'test-key';
+  const oldKey = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = 'test-key';
   testContext.after(() => {
-    if (oldKey === undefined) delete process.env.OPENAI_API_KEY;
-    else process.env.OPENAI_API_KEY = oldKey;
+    if (oldKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = oldKey;
   });
 }
 
-test('rejects invalid origin and malformed messages before calling OpenAI', async (testContext) => {
+test('rejects invalid origin and malformed messages before calling Gemini', async (testContext) => {
   setTestApiKey(testContext);
   let modelCalls = 0;
   const handler = createChatHandler({
@@ -79,11 +79,11 @@ test('rejects invalid origin and malformed messages before calling OpenAI', asyn
   assert.equal(modelCalls, 0);
 });
 
-test('reports missing OpenAI configuration without calling the model', async (testContext) => {
-  const oldKey = process.env.OPENAI_API_KEY;
-  delete process.env.OPENAI_API_KEY;
+test('reports missing Gemini configuration without calling the model', async (testContext) => {
+  const oldKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
   testContext.after(() => {
-    if (oldKey !== undefined) process.env.OPENAI_API_KEY = oldKey;
+    if (oldKey !== undefined) process.env.GEMINI_API_KEY = oldKey;
   });
   const handler = createChatHandler({
     createClient: () => { throw new Error('Should not create a client'); },
@@ -96,7 +96,7 @@ test('reports missing OpenAI configuration without calling the model', async (te
   assert.match(response.body.error, /temporarily unavailable/);
 });
 
-test('uses the Responses API and returns only verified internal links', async (testContext) => {
+test('uses Gemini Interactions and returns only verified internal links', async (testContext) => {
   setTestApiKey(testContext);
   let callOptions;
   const handler = createChatHandler({
@@ -119,9 +119,36 @@ test('uses the Responses API and returns only verified internal links', async (t
   assert.equal(response.statusCode, 200);
   assert.equal(response.body.links.length, 1);
   assert.equal(response.body.links[0].url, '/services/shopify-development/');
-  assert.equal(callOptions.model, 'gpt-4o-mini');
+  assert.equal(callOptions.model, 'gemini-3.5-flash-lite');
   assert.equal(callOptions.store, false);
-  assert.match(callOptions.input[1].content, /Shopify Development/);
+  assert.equal(callOptions.generation_config.max_output_tokens, 700);
+  assert.equal(callOptions.response_format.mime_type, 'application/json');
+  assert.match(callOptions.input, /Shopify Development/);
+});
+
+test('handles Gemini quota and unavailable-model errors without exposing provider details', async (testContext) => {
+  setTestApiKey(testContext);
+  for (const [status, expectedMessage] of [[429, /busy right now/], [404, /temporarily unavailable/]]) {
+    const handler = createChatHandler({
+      createClient: () => ({
+        interactions: {
+          async create() {
+            const error = new Error('Sensitive provider response');
+            error.status = status;
+            throw error;
+          },
+        },
+      }),
+    });
+
+    const response = await call(handler, {
+      messages: [{ role: 'user', content: 'What services are available?' }],
+    }, { ip: `203.0.113.${status === 429 ? '9' : '10'}` });
+
+    assert.equal(response.statusCode, 503);
+    assert.match(response.body.error, expectedMessage);
+    assert.doesNotMatch(response.body.error, /Sensitive provider response/);
+  }
 });
 
 test('emails an escalation once and flags it only after successful delivery', async (testContext) => {
